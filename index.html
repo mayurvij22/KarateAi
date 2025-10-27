@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Karate Test Generator - AI Powered</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --primary-bg: #202222;
+            --secondary-bg: #2C2E2E;
+            --tertiary-bg: #191A1A;
+            --accent-color: #20B8CD;
+            --accent-hover: #1A9DAF;
+            --text-primary: #ECECEC;
+            --text-secondary: #AAAAAA;
+            --border-color: #3A3C3C;
+            --input-bg: #2C2E2E;
+            --success: #22C55E;
+            --error: #EF4444;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: var(--tertiary-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(10px)
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 600
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent-color), #1A9DAF);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 24px
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 48px
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 18px
+        }
+
+        .feature-pills {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 16px
+        }
+
+        .pill {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--text-secondary)
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin: 24px 0;
+            background: var(--secondary-bg);
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            width: fit-content
+        }
+
+        .tab-button {
+            padding: 10px 18px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all .2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .tab-button.active {
+            background: var(--accent-color);
+            color: #fff
+        }
+
+        .tab-button:hover:not(.active) {
+            background: var(--tertiary-bg);
+            color: var(--text-primary)
+        }
+
+        .tab-content {
+            display: none
+        }
+
+        .tab-content.active {
+            display: block
+        }
+
+        .form-section {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 18px
+        }
+
+        .form-section h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 14px
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 600
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="url"],
+        select,
+        textarea {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 14px;
+            color: var(--text-primary);
+            transition: all .2s ease
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: 'Courier New', monospace;
+            font-size: 13px
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background: var(--tertiary-bg)
+        }
+
+        .helper-text {
+            font-size: 12px;
+            color: var(--text-secondary)
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-color);
+            cursor: pointer
+        }
+
+        .tags-input {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 10px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            min-height: 48px
+        }
+
+        .tag {
+            background: var(--accent-color);
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600
+        }
+
+        .tag button {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            opacity: .85
+        }
+
+        .tag-input-field {
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text-primary);
+            padding: 6px 0;
+            font-size: 14px;
+            flex: 1;
+            min-width: 120px
+        }
+
+        button {
+            padding: 12px 22px;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all .2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: #fff
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px)
+        }
+
+        .btn-secondary {
+            background: var(--tertiary-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color)
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-bg)
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #fff
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .alert {
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            display: none;
+            border-left: 4px solid
+        }
+
+        .alert.success {
+            display: block;
+            background: rgba(34, 197, 94, .1);
+            color: var(--success);
+            border-left-color: var(--success)
+        }
+
+        .alert.error {
+            display: block;
+            background: rgba(239, 68, 68, .1);
+            color: var(--error);
+            border-left-color: var(--error)
+        }
+
+        .alert.info {
+            display: block;
+            background: rgba(32, 184, 205, .1);
+            color: var(--accent-color);
+            border-left-color: var(--accent-color)
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 34px;
+            background: var(--secondary-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color)
+        }
+
+        .spinner {
+            border: 3px solid var(--border-color);
+            border-top: 3px solid var(--accent-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin .8s linear infinite;
+            margin: 0 auto 12px
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0)
+            }
+
+            100% {
+                transform: rotate(360deg)
+            }
+        }
+
+        .response-box {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none
+        }
+
+        .response-box.show {
+            display: block
+        }
+
+        .response-box pre {
+            background: var(--tertiary-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: 'Courier New', monospace
+        }
+
+        .copy-button {
+            background: var(--tertiary-bg);
+            color: var(--text-primary);
+            padding: 10px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-top: 10px;
+            margin-right: 8px
+        }
+
+        .header-input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 12px;
+            margin-bottom: 12px
+        }
+
+        .remove-btn {
+            padding: 10px 16px;
+            background: var(--tertiary-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary)
+        }
+
+        @media (max-width:768px) {
+            .hero h1 {
+                font-size: 32px
+            }
+
+            .form-row {
+                grid-template-columns: 1fr
+            }
+
+            .header-input-row {
+                grid-template-columns: 1fr
+            }
+
+            .tabs {
+                width: 100%
+            }
+
+            .tab-button {
+                flex: 1;
+                justify-content: center
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--tertiary-bg)
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary)
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🥋</div><span>Karate Test Generator</span>
+            </div>
+            <div><button class="btn-secondary" onclick="resetCurrentForm()">🔄 Reset</button></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="hero">
+            <h1>AI-Powered Test Generation</h1>
+            <p>Generate production-grade Karate tests instantly with intelligent assistance</p>
+            <div class="feature-pills">
+                <div class="pill">⚡ Instant</div>
+                <div class="pill">🧪 Coverage</div>
+                <div class="pill">📝 Parsing</div>
+                <div class="pill">🎯 Ready</div>
+            </div>
+        </div>
+
+        <div class="alert" id="alert"></div>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('form-tab')"><span>📋</span> JSON Form</button>
+            <button class="tab-button" onclick="switchTab('curl-tab')"><span>📄</span> cURL Import</button>
+        </div>
+
+        <div id="form-tab" class="tab-content active">
+            <div class="form-section">
+                <h3>🔗 API Configuration</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>HTTP Method</label>
+                        <select id="method">
+                            <option value="GET">GET</option>
+                            <option value="POST" selected>POST</option>
+                            <option value="PUT">PUT</option>
+                            <option value="DELETE">DELETE</option>
+                            <option value="PATCH">PATCH</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>API Endpoint URL</label>
+                        <input type="url" id="url" placeholder="https://api.example.com/v1/endpoint" />
+                    </div>
+                </div>
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label>Feature File Name</label>
+                        <input type="text" id="fileName" placeholder="user_authentication_test" />
+                        <span class="helper-text">Use underscores instead of spaces</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>📋 Request Headers</h3>
+                <div id="headersContainer"></div>
+                <button class="btn-secondary" onclick="addHeader()">+ Add Header</button>
+            </div>
+
+            <div class="form-section">
+                <h3>📤 Request Payload</h3>
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label>Request Body (JSON)</label>
+                        <textarea id="requestBody"
+                            placeholder='{"username":"testuser","password":"securepass123"}'></textarea>
+                        <span class="helper-text">Provide a valid JSON object</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>📥 Expected Response</h3>
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label>Response Body (JSON)</label>
+                        <textarea id="responseBody"
+                            placeholder='{"id":"12345","status":"success","token":"jwt"}'></textarea>
+                        <span class="helper-text">Sample response for validation assertions</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>⚙️ Test Settings</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Target Environment</label>
+                        <select id="environment">
+                            <option value="dev">Development</option>
+                            <option value="qa" selected>QA/Testing</option>
+                            <option value="stage">Staging</option>
+                            <option value="prod">Production</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Expected Status Codes</label>
+                        <input type="text" id="expectedStatus" value="200,201" placeholder="200,201,202" />
+                        <span class="helper-text">Comma-separated values</span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Connection Timeout (ms)</label>
+                        <input type="number" id="connectTimeout" value="5000" min="1000" />
+                    </div>
+                    <div class="form-group">
+                        <label>Read Timeout (ms)</label>
+                        <input type="number" id="readTimeout" value="10000" min="1000" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Retry Attempts</label>
+                        <input type="number" id="retries" value="0" min="0" max="5" />
+                    </div>
+                    <div class="form-group">
+                        <label>Idempotency Header</label>
+                        <input type="text" id="idempotencyKeyHeader" value="Idempotency-Key" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>🏷️ Test Tags</h3>
+                <div class="tags-input" id="tagsContainer">
+                    <span class="tag"><span>@api</span><button type="button"
+                            onclick="removeTag('@api')">×</button></span>
+                    <input type="text" class="tag-input-field" id="tagInput" placeholder="Type tag and press Enter"
+                        onkeypress="handleTagInput(event)" />
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>🧪 Test Case Scenarios</h3>
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label>Negative Test Cases</label>
+                        <textarea id="negativeCases" placeholder="missing required field
+invalid data type
+unauthorized access"></textarea>
+                        <span class="helper-text">One per line</span>
+                    </div>
+                </div>
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label>Edge Case Scenarios</label>
+                        <textarea id="edgeCases" placeholder="empty field
+maximum value
+special characters"></textarea>
+                        <span class="helper-text">One per line</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>💾 Output Options</h3>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="saveToFile" checked />
+                    <label for="saveToFile" style="margin:0">Save feature file to server</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="downloadFile" checked />
+                    <label for="downloadFile" style="margin:0">Auto-download .feature file</label>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-primary" onclick="generateTests()">🚀 Generate Test Cases</button>
+                <button class="btn-secondary" onclick="resetForm()">Clear All</button>
+            </div>
+        </div>
+
+        <div id="curl-tab" class="tab-content">
+            <div class="form-section">
+                <h3>📝 Import cURL Command</h3>
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label>Paste cURL Command</label>
+                        <textarea id="curlInput"
+                            placeholder="curl -X POST 'https://api.example.com/endpoint' --header 'Content-Type: application/json' --data '{...}'"></textarea>
+                        <span class="helper-text">Paste a complete cURL command</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>📥 Expected Response</h3>
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label>Response Body (JSON)</label>
+                        <textarea id="curlResponseBody" placeholder='{"id":"123","status":"success"}'></textarea>
+                        <span class="helper-text">Sample response for validation</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>⚙️ Configuration</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Feature File Name</label>
+                        <input type="text" id="curlFileName" placeholder="curl_test" />
+                        <span class="helper-text">Use underscores instead of spaces</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Environment</label>
+                        <select id="curlEnvironment">
+                            <option value="dev">Development</option>
+                            <option value="qa" selected>QA/Testing</option>
+                            <option value="stage">Staging</option>
+                            <option value="prod">Production</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="curlDownload" checked />
+                    <label for="curlDownload" style="margin:0">Auto-download .feature file</label>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-primary" onclick="generateFromCurl()">🚀 Generate from cURL</button>
+                <button class="btn-secondary" onclick="resetCurlForm()">Clear Fields</button>
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Generating comprehensive test cases...</p>
+        </div>
+
+        <div class="response-box" id="responseBox">
+            <h3>✅ Generated Karate Feature File</h3>
+            <pre id="featureContent"></pre>
+            <button class="copy-button" onclick="copyToClipboard()">📋 Copy</button>
+            <button class="copy-button btn-success" onclick="downloadFeature()">⬇️ Download</button>
+        </div>
+    </div>
+
+    <script>
+        let generatedFeature = ''; let currentFileName = ''; let tags = ['@api'];
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.closest('.tab-button').classList.add('active');
+        }
+
+        function addHeader() {
+            const c = document.getElementById('headersContainer');
+            const i = c.children.length;
+            const row = document.createElement('div');
+            row.className = 'header-input-row';
+            row.id = `header-${i}`;
+            row.innerHTML = `
+        <input type="text" placeholder="Header name (e.g., Authorization)" class="header-name">
+        <input type="text" placeholder="Header value (e.g., Bearer token)" class="header-value">
+        <button type="button" class="remove-btn" onclick="removeHeader(${i})">Remove</button>
+      `;
+            c.appendChild(row);
+        }
+        function removeHeader(i) { const el = document.getElementById('header-' + i); if (el) el.remove(); }
+
+        function handleTagInput(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const v = e.target.value.trim();
+                if (v && !tags.includes(v)) { tags.push(v); renderTags(); e.target.value = ''; }
+            }
+        }
+        function removeTag(tag) { tags = tags.filter(t => t !== tag); renderTags(); }
+        function renderTags() {
+            const c = document.getElementById('tagsContainer');
+            c.innerHTML = tags.map(t => `<span class="tag"><span>${t}</span><button type="button" onclick="removeTag('${t}')">×</button></span>`).join('');
+            const input = document.createElement('input');
+            input.type = 'text'; input.className = 'tag-input-field'; input.id = 'tagInput'; input.placeholder = 'Type tag and press Enter'; input.onkeypress = handleTagInput; c.appendChild(input);
+        }
+
+        function showAlert(msg, type = 'info') {
+            const el = document.getElementById('alert');
+            el.textContent = msg; el.className = 'alert ' + type;
+            setTimeout(() => { el.className = 'alert' }, 5000);
+        }
+
+        async function generateTests() {
+            const headers = {};
+            document.querySelectorAll('#headersContainer .header-input-row').forEach(row => {
+                const n = row.querySelector('.header-name').value;
+                const v = row.querySelector('.header-value').value;
+                if (n && v) headers[n] = v;
+            });
+            const negativeCases = document.getElementById('negativeCases').value.split('\n').filter(v => v.trim());
+            const edgeCases = document.getElementById('edgeCases').value.split('\n').filter(v => v.trim());
+            const expectedStatus = document.getElementById('expectedStatus').value.split(',').map(v => parseInt(v.trim()));
+
+            let requestBody; try {
+                requestBody = document.getElementById('requestBody').value.trim() ? JSON.parse(document.getElementById('requestBody').value) : undefined;
+            } catch (e) { showAlert('Invalid JSON in Request Body', 'error'); return; }
+
+            let responseBody; try {
+                responseBody = document.getElementById('responseBody').value.trim() ? JSON.parse(document.getElementById('responseBody').value) : undefined;
+            } catch (e) { showAlert('Invalid JSON in Response Body', 'error'); return; }
+
+            const payload = {
+                method: document.getElementById('method').value,
+                url: document.getElementById('url').value,
+                headers,
+                body: requestBody,
+                responseBody,
+                fileName: document.getElementById('fileName').value,
+                environment: document.getElementById('environment').value,
+                expectedStatus,
+                tags,
+                negativeCases,
+                edgeCases,
+                timeouts: {
+                    connectTimeout: parseInt(document.getElementById('connectTimeout').value),
+                    readTimeout: parseInt(document.getElementById('readTimeout').value)
+                },
+                retries: parseInt(document.getElementById('retries').value),
+                idempotencyKeyHeader: document.getElementById('idempotencyKeyHeader').value,
+                saveToFile: document.getElementById('saveToFile').checked,
+                download: document.getElementById('downloadFile').checked
+            };
+            await submitRequest(payload);
+        }
+
+        async function generateFromCurl() {
+            const curlInput = document.getElementById('curlInput').value.trim();
+            if (!curlInput) { showAlert('Please paste a cURL command', 'error'); return; }
+            let responseBody; try {
+                const bodyStr = document.getElementById('curlResponseBody').value.trim();
+                responseBody = bodyStr ? JSON.parse(bodyStr) : undefined;
+            } catch (e) { showAlert('Invalid JSON in Response Body', 'error'); return; }
+            const payload = {
+                curl: curlInput,
+                responseBody,
+                fileName: document.getElementById('curlFileName').value || 'curl_test',
+                environment: document.getElementById('curlEnvironment').value,
+                tags: ['@api'],
+                download: document.getElementById('curlDownload').checked,
+                saveToFile: true
+            };
+            await submitRequest(payload);
+        }
+
+        async function submitRequest(payload) {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('responseBox').classList.remove('show');
+            try {
+                const res = await fetch('http://localhost:3000/generate-karate-tests', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                if (!res.ok) { const err = await res.json(); throw new Error(err.error || 'Failed to generate tests'); }
+                const data = await res.json();
+                generatedFeature = data.karateFeature; currentFileName = data.fileName;
+                document.getElementById('featureContent').textContent = generatedFeature;
+                document.getElementById('responseBox').classList.add('show');
+                showAlert('✅ Test cases generated successfully!', 'success');
+                if (payload.download && data.filePath) { downloadFeature(); }
+            } catch (e) { showAlert('❌ Error: ' + e.message, 'error'); }
+            finally { document.getElementById('loading').style.display = 'none'; }
+        }
+
+        function copyToClipboard() { navigator.clipboard.writeText(generatedFeature).then(() => showAlert('📋 Copied to clipboard!', 'success')); }
+        function downloadFeature() {
+            const a = document.createElement('a');
+            a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(generatedFeature);
+            a.download = `${currentFileName}.feature`; a.style.display = 'none'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            showAlert('⬇️ Feature file downloaded!', 'success');
+        }
+
+        function resetForm() {
+            document.getElementById('method').value = 'POST';
+            document.getElementById('url').value = '';
+            document.getElementById('fileName').value = '';
+            document.getElementById('headersContainer').innerHTML = '';
+            document.getElementById('requestBody').value = '';
+            document.getElementById('responseBody').value = '';
+            document.getElementById('environment').value = 'qa';
+            document.getElementById('expectedStatus').value = '200,201';
+            document.getElementById('connectTimeout').value = '5000';
+            document.getElementById('readTimeout').value = '10000';
+            document.getElementById('retries').value = '0';
+            document.getElementById('idempotencyKeyHeader').value = 'Idempotency-Key';
+            document.getElementById('negativeCases').value = '';
+            document.getElementById('edgeCases').value = '';
+            tags = ['@api']; renderTags(); showAlert('Form reset', 'info');
+        }
+        function resetCurlForm() {
+            document.getElementById('curlInput').value = '';
+            document.getElementById('curlResponseBody').value = '';
+            document.getElementById('curlFileName').value = '';
+            document.getElementById('curlEnvironment').value = 'qa';
+            showAlert('Form reset', 'info');
+        }
+        function resetCurrentForm() {
+            const active = document.querySelector('.tab-content.active');
+            if (active.id === 'form-tab') resetForm(); else resetCurlForm();
+        }
+
+        window.onload = () => { addHeader(); renderTags(); };
+    </script>
+</body>
+
+</html>
